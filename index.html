@@ -196,6 +196,11 @@
   }
   #books-table tbody tr:last-child td { border-bottom: none; }
   #books-table tbody tr:hover { background: #1c2438; }
+  #books-table th:first-child, #books-table td:first-child {
+    width: 1%;
+    white-space: nowrap;
+    color: var(--muted);
+  }
   footer {
     text-align: center;
     color: var(--muted);
@@ -242,7 +247,7 @@
   <div class="table-wrap">
     <table id="books-table">
       <thead>
-        <tr><th>Title</th><th>Author</th><th>Genre</th><th>Nominated by</th></tr>
+        <tr><th>#</th><th>Title</th><th>Author</th><th>Genre</th><th>Nominated by</th></tr>
       </thead>
       <tbody></tbody>
     </table>
@@ -447,8 +452,9 @@ async function main() {
 
   // ---- Book list table (preserves original spreadsheet row order) ----
   const tbody = document.querySelector('#books-table tbody');
-  tbody.innerHTML = books.map(b => `
+  tbody.innerHTML = books.map((b, i) => `
     <tr>
+      <td>${i + 1}</td>
       <td>${escapeHtml(b.title ?? '')}</td>
       <td>${escapeHtml(b.author ?? '')}</td>
       <td>${escapeHtml(b.genre ?? '')}</td>
