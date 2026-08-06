@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BukoClubo &mdash; Reading Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+<style>
+  :root {
+    --bg: #0f1523;
+    --card-bg: #171f30;
+    --card-border: #262f45;
+    --text: #e7ebf3;
+    --muted: #9aa5bd;
+    --accent: #7c9bff;
+    --accent2: #58d1c9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: radial-gradient(1200px 600px at 10% -10%, #1b2740 0%, var(--bg) 55%);
+    color: var(--text);
+    min-height: 100vh;
+  }
+  header {
+    padding: 32px 24px 12px;
+    text-align: center;
+  }
+  header h1 {
+    margin: 0 0 6px;
+    font-size: 2rem;
+    letter-spacing: 0.5px;
+  }
+  header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  #meta {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+    margin-bottom: 8px;
+  }
+  #error {
+    display: none;
+    max-width: 700px;
+    margin: 16px auto;
+    padding: 14px 18px;
+    background: #3a1f24;
+    border: 1px solid #7a3540;
+    border-radius: 10px;
+    color: #ffb4bd;
+    text-align: center;
+  }
+  .kpis {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    padding: 8px 24px 28px;
+  }
+  .kpi {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 18px 26px;
+    min-width: 150px;
+    text-align: center;
+  }
+  .kpi .value {
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--accent2);
+  }
+  .kpi .label {
+    color: var(--muted);
+    font-size: 0.8rem;
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 20px;
+    padding: 0 24px 48px;
+    max-width: 1500px;
+    margin: 0 auto;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 16px 18px 10px;
+  }
+  .card h2 {
+    font-size: 1rem;
+    margin: 0 0 10px;
+    color: var(--text);
+    font-weight: 600;
+  }
+  .card .chart {
+    width: 100%;
+    min-height: 260px;
+  }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+    padding: 8px 24px 40px;
+  }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <h1>&#128214; BukoClubo &mdash; Reading Dashboard</h1>
+  <p>Quick charts from our book club's reading history</p>
+</header>
+<div id="meta"></div>
+<div id="error"></div>
+
+<div class="kpis" id="kpis"></div>
+
+<div class="grid">
+  <div class="card"><h2>Books by genre</h2><div class="chart" id="chart-genre"></div></div>
+  <div class="card"><h2>Books by author</h2><div class="chart" id="chart-author"></div></div>
+  <div class="card"><h2>Pages by genre</h2><div class="chart" id="chart-pages-genre"></div></div>
+  <div class="card"><h2>Pages by Nominated by</h2><div class="chart" id="chart-pages-nominator"></div></div>
+  <div class="card"><h2>Average rating by Nominated by</h2><div class="chart" id="chart-rating-nominator"></div></div>
+  <div class="card"><h2>Books by release decade</h2><div class="chart" id="chart-decade"></div></div>
+  <div class="card"><h2>Meetings by location</h2><div class="chart" id="chart-location"></div></div>
+  <div class="card"><h2>Average rating distribution</h2><div class="chart" id="chart-rating-dist"></div></div>
+</div>
+
+<footer>
+  Data sourced from the club's spreadsheet &middot; updated via GitHub Actions on every push &middot;
+  <a href="https://github.com/" target="_blank" rel="noopener">source on GitHub</a>
+</footer>
+
+<script>
+const BASE_CONFIG = {
+  background: null,
+  view: { stroke: null },
+  config: {
+    axis: { labelColor: '#c7cfe2', titleColor: '#c7cfe2', gridColor: '#26304a', domainColor: '#3a4665' },
+    legend: { labelColor: '#c7cfe2', titleColor: '#c7cfe2' },
+    mark: { color: '#7c9bff' },
+    title: { color: '#e7ebf3' }
+  }
+};
+
+function embed(id, spec) {
+  return vegaEmbed('#' + id, Object.assign({ width: 'container', height: 260 }, spec, BASE_CONFIG), {
+    actions: false, renderer: 'svg'
+  });
+}
+
+function count(arr, keyFn) {
+  const map = new Map();
+  for (const item of arr) {
+    const k = keyFn(item);
+    if (k === null || k === undefined || k === '') continue;
+    map.set(k, (map.get(k) || 0) + 1);
+  }
+  return [...map.entries()].map(([key, value]) => ({ key, value }));
+}
+
+function sumBy(arr, keyFn, valFn) {
+  const map = new Map();
+  for (const item of arr) {
+    const k = keyFn(item);
+    const v = valFn(item);
+    if (k === null || k === undefined || k === '' || v === null || v === undefined) continue;
+    map.set(k, (map.get(k) || 0) + Number(v));
+  }
+  return [...map.entries()].map(([key, value]) => ({ key, value }));
+}
+
+function avgBy(arr, keyFn, valFn) {
+  const sums = new Map();
+  const counts = new Map();
+  for (const item of arr) {
+    const k = keyFn(item);
+    const v = valFn(item);
+    if (k === null || k === undefined || k === '' || v === null || v === undefined || v === '') continue;
+    sums.set(k, (sums.get(k) || 0) + Number(v));
+    counts.set(k, (counts.get(k) || 0) + 1);
+  }
+  return [...sums.entries()].map(([key, sum]) => ({ key, value: sum / counts.get(key) }));
+}
+
+async function main() {
+  let books;
+  try {
+    const res = await fetch('data/books.json', { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    books = await res.json();
+  } catch (err) {
+    document.getElementById('error').style.display = 'block';
+    document.getElementById('error').textContent =
+      'Could not load data/books.json (' + err.message + '). Make sure the file exists in the repo.';
+    return;
+  }
+
+  document.getElementById('meta').textContent = books.length + ' books tracked';
+
+  // ---- KPIs ----
+  const ratedBooks = books.filter(b => b.avgRating !== null && b.avgRating !== undefined && b.avgRating !== '');
+  const avgRatingOverall = ratedBooks.reduce((s, b) => s + Number(b.avgRating), 0) / (ratedBooks.length || 1);
+  const totalPages = books.reduce((s, b) => s + (Number(b.pages) || 0), 0);
+  const genreCount = new Set(books.map(b => b.genre).filter(Boolean)).size;
+  const meetingCount = new Set(books.filter(b => b.meetingDate).map(b => b.meetingDate)).size;
+
+  const kpis = [
+    { label: 'Books', value: books.length },
+    { label: 'Average rating', value: avgRatingOverall.toFixed(2) + ' / 5' },
+    { label: 'Total pages read', value: totalPages.toLocaleString() },
+    { label: 'Genres', value: genreCount },
+    { label: 'Meetings held', value: meetingCount },
+  ];
+  document.getElementById('kpis').innerHTML = kpis.map(k =>
+    `<div class="kpi"><div class="value">${k.value}</div><div class="label">${k.label}</div></div>`
+  ).join('');
+
+  // ---- Books by genre ----
+  embed('chart-genre', {
+    data: { values: count(books, b => b.genre) },
+    mark: { type: 'bar', cornerRadiusEnd: 4 },
+    encoding: {
+      x: { field: 'value', type: 'quantitative', title: 'Books' },
+      y: { field: 'key', type: 'nominal', title: null, sort: '-x' },
+      tooltip: [{ field: 'key', title: 'Genre' }, { field: 'value', title: 'Books' }]
+    }
+  });
+
+  // ---- Books by author ----
+  embed('chart-author', {
+    data: { values: count(books, b => b.author) },
+    mark: { type: 'bar', cornerRadiusEnd: 4, color: '#58d1c9' },
+    encoding: {
+      x: { field: 'value', type: 'quantitative', title: 'Books' },
+      y: { field: 'key', type: 'nominal', title: null, sort: '-x' },
+      tooltip: [{ field: 'key', title: 'Author' }, { field: 'value', title: 'Books' }]
+    },
+    height: Math.max(260, new Set(books.map(b => b.author)).size * 16)
+  });
+
+  // ---- Pages by genre ----
+  embed('chart-pages-genre', {
+    data: { values: sumBy(books, b => b.genre, b => b.pages) },
+    mark: { type: 'bar', cornerRadiusEnd: 4, color: '#f2a65a' },
+    encoding: {
+      x: { field: 'value', type: 'quantitative', title: 'Pages' },
+      y: { field: 'key', type: 'nominal', title: null, sort: '-x' },
+      tooltip: [{ field: 'key', title: 'Genre' }, { field: 'value', title: 'Pages' }]
+    }
+  });
+
+  // ---- Pages by Nominated by ----
+  embed('chart-pages-nominator', {
+    data: { values: sumBy(books, b => b.nominatedBy, b => b.pages) },
+    mark: { type: 'bar', cornerRadiusEnd: 4, color: '#e277c9' },
+    encoding: {
+      x: { field: 'key', type: 'nominal', title: null, sort: '-y' },
+      y: { field: 'value', type: 'quantitative', title: 'Pages' },
+      tooltip: [{ field: 'key', title: 'Nominated by' }, { field: 'value', title: 'Pages' }]
+    }
+  });
+
+  // ---- Average rating by Nominated by ----
+  embed('chart-rating-nominator', {
+    data: { values: avgBy(books, b => b.nominatedBy, b => b.avgRating) },
+    mark: { type: 'bar', cornerRadiusEnd: 4, color: '#7c9bff' },
+    encoding: {
+      x: { field: 'key', type: 'nominal', title: null, sort: '-y' },
+      y: { field: 'value', type: 'quantitative', title: 'Average rating', scale: { domain: [0, 5] } },
+      tooltip: [{ field: 'key', title: 'Nominated by' }, { field: 'value', title: 'Avg rating', format: '.2f' }]
+    }
+  });
+
+  // ---- Books by release decade ----
+  embed('chart-decade', {
+    data: { values: count(books, b => b.releaseDecade).sort((a, b) => parseInt(a.key) - parseInt(b.key)) },
+    mark: { type: 'bar', cornerRadiusEnd: 4, color: '#58d1c9' },
+    encoding: {
+      x: { field: 'key', type: 'nominal', title: null, sort: null },
+      y: { field: 'value', type: 'quantitative', title: 'Books' },
+      tooltip: [{ field: 'key', title: 'Decade' }, { field: 'value', title: 'Books' }]
+    }
+  });
+
+  // ---- Meetings by location (distinct meeting dates per location) ----
+  const meetingRows = books.filter(b => b.meetingDate && b.meetingLocation);
+  const seen = new Set();
+  const uniqueMeetings = [];
+  for (const b of meetingRows) {
+    const key = b.meetingDate + '|' + b.meetingLocation;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    uniqueMeetings.push(b);
+  }
+  embed('chart-location', {
+    data: { values: count(uniqueMeetings, b => b.meetingLocation) },
+    mark: { type: 'arc', innerRadius: 60 },
+    encoding: {
+      theta: { field: 'value', type: 'quantitative' },
+      color: { field: 'key', type: 'nominal', title: 'Location', scale: { scheme: 'set2' } },
+      tooltip: [{ field: 'key', title: 'Location' }, { field: 'value', title: 'Meetings' }]
+    },
+    view: { stroke: null }
+  });
+
+  // ---- Average rating distribution ----
+  embed('chart-rating-dist', {
+    data: { values: ratedBooks },
+    mark: { type: 'bar', cornerRadiusEnd: 4, color: '#f2a65a' },
+    encoding: {
+      x: { field: 'avgRating', type: 'quantitative', bin: { maxbins: 10 }, title: 'Average rating' },
+      y: { aggregate: 'count', title: 'Books' },
+      tooltip: [{ aggregate: 'count', title: 'Books' }]
+    }
+  });
+}
+
+main();
+</script>
+</body>
+</html>

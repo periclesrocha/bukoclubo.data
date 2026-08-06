@@ -1,0 +1,990 @@
+[
+  {
+    "ratings": {
+      "Peri": null,
+      "Fabio": 4,
+      "Richard": null,
+      "Rodrigo": null,
+      "Daniel": null
+    },
+    "title": "Do Androids Dream of Electric Sheep",
+    "author": "Philip K. Dick",
+    "releaseYear": 1968,
+    "releaseDecade": "1960s",
+    "genre": "Science Fiction",
+    "pages": 210,
+    "nominatedBy": "Peri",
+    "meetingDate": null,
+    "meetingLocation": null,
+    "avgRating": 4
+  },
+  {
+    "ratings": {
+      "Peri": 5,
+      "Fabio": 5,
+      "Richard": null,
+      "Rodrigo": null,
+      "Daniel": null
+    },
+    "title": "The Martian",
+    "author": "Andy Weir",
+    "releaseYear": 2011,
+    "releaseDecade": "2010s",
+    "genre": "Science Fiction",
+    "pages": 369,
+    "nominatedBy": "Fabio",
+    "meetingDate": null,
+    "meetingLocation": null,
+    "avgRating": 5
+  },
+  {
+    "ratings": {
+      "Peri": 4,
+      "Fabio": 5,
+      "Richard": 5,
+      "Rodrigo": 4,
+      "Daniel": null
+    },
+    "title": "1984",
+    "author": "George Orwell",
+    "releaseYear": 1949,
+    "releaseDecade": "1940s",
+    "genre": "Dystopian",
+    "pages": 328,
+    "nominatedBy": "Peri",
+    "meetingDate": null,
+    "meetingLocation": null,
+    "avgRating": 4.5
+  },
+  {
+    "ratings": {
+      "Peri": 4,
+      "Fabio": 2,
+      "Richard": 5,
+      "Rodrigo": null,
+      "Daniel": null
+    },
+    "title": "American Gods",
+    "author": "Neil Gaiman",
+    "releaseYear": 2001,
+    "releaseDecade": "2000s",
+    "genre": "Fantasy",
+    "pages": 465,
+    "nominatedBy": "Fabio",
+    "meetingDate": null,
+    "meetingLocation": null,
+    "avgRating": 3.6666666666666665
+  },
+  {
+    "ratings": {
+      "Peri": 4,
+      "Fabio": 4,
+      "Richard": 4,
+      "Rodrigo": 4,
+      "Daniel": null
+    },
+    "title": "Pillars of the Earth",
+    "author": "Ken Follett",
+    "releaseYear": 1989,
+    "releaseDecade": "1980s",
+    "genre": "Historical Fiction",
+    "pages": 973,
+    "nominatedBy": "Richard",
+    "meetingDate": "2020-03-12",
+    "meetingLocation": "Richard's",
+    "avgRating": 4
+  },
+  {
+    "ratings": {
+      "Peri": 3,
+      "Fabio": 5,
+      "Richard": 5,
+      "Rodrigo": 5,
+      "Daniel": null
+    },
+    "title": "Lovestar",
+    "author": "Andri Snær Magnason",
+    "releaseYear": 2002,
+    "releaseDecade": "2000s",
+    "genre": "Science Fiction",
+    "pages": 288,
+    "nominatedBy": "Rodrigo",
+    "meetingDate": null,
+    "meetingLocation": null,
+    "avgRating": 4.5
+  },
+  {
+    "ratings": {
+      "Peri": 4,
+      "Fabio": 3,
+      "Richard": 3,
+      "Rodrigo": 4,
+      "Daniel": null
+    },
+    "title": "Fahrenheit 451",
+    "author": "Ray Bradbury",
+    "releaseYear": 1953,
+    "releaseDecade": "1950s",
+    "genre": "Dystopian",
+    "pages": 194,
+    "nominatedBy": "Peri",
+    "meetingDate": null,
+    "meetingLocation": null,
+    "avgRating": 3.5
+  },
+  {
+    "ratings": {
+      "Peri": 4,
+      "Fabio": 4,
+      "Richard": 4,
+      "Rodrigo": null,
+      "Daniel": null
+    },
+    "title": "Childhood's End",
+    "author": "Arthur C. Clarke",
+    "releaseYear": 1953,
+    "releaseDecade": "1950s",
+    "genre": "Science Fiction",
+    "pages": 224,
+    "nominatedBy": "Fabio",
+    "meetingDate": "2020-06-03",
+    "meetingLocation": null,
+    "avgRating": 4
+  },
+  {
+    "ratings": {
+      "Peri": 2,
+      "Fabio": 3,
+      "Richard": 3,
+      "Rodrigo": 4,
+      "Daniel": null
+    },
+    "title": "Good Omens",
+    "author": "Neil Gaiman",
+    "releaseYear": 1990,
+    "releaseDecade": "1990s",
+    "genre": "Fantasy",
+    "pages": 412,
+    "nominatedBy": "Richard",
+    "meetingDate": null,
+    "meetingLocation": null,
+    "avgRating": 3
+  },
+  {
+    "ratings": {
+      "Peri": 2,
+      "Fabio": 2,
+      "Richard": 1,
+      "Rodrigo": 1,
+      "Daniel": null
+    },
+    "title": "Cynetic Wolf",
+    "author": "Matt Ward",
+    "releaseYear": 2020,
+    "releaseDecade": "2020s",
+    "genre": "Science Fiction",
+    "pages": 300,
+    "nominatedBy": "Rodrigo",
+    "meetingDate": "2020-09-30",
+    "meetingLocation": "Teams",
+    "avgRating": 1.5
+  },
+  {
+    "ratings": {
+      "Peri": 4,
+      "Fabio": 4,
+      "Richard": 4,
+      "Rodrigo": 4,
+      "Daniel": null
+    },
+    "title": "Brave New World",
+    "author": "Aldous Huxley",
+    "releaseYear": 1932,
+    "releaseDecade": "1930s",
+    "genre": "Dystopian",
+    "pages": 311,
+    "nominatedBy": "Peri",
+    "meetingDate": null,
+    "meetingLocation": null,
+    "avgRating": 4
+  },
+  {
+    "ratings": {
+      "Peri": null,
+      "Fabio": 3,
+      "Richard": 1,
+      "Rodrigo": null,
+      "Daniel": null
+    },
+    "title": "One Hundred Years of Solitude",
+    "author": "Gabriel Garcia Marquez",
+    "releaseYear": 1967,
+    "releaseDecade": "1960s",
+    "genre": "Magic Realism",
+    "pages": 417,
+    "nominatedBy": "Fabio",
+    "meetingDate": "2021-03-30",
+    "meetingLocation": null,
+    "avgRating": 2
+  },
+  {
+    "ratings": {
+      "Peri": 3,
+      "Fabio": 3,
+      "Richard": 4,
+      "Rodrigo": 4,
+      "Daniel": null
+    },
+    "title": "The Ocean at the end of the Lane",
+    "author": "Neil Gaiman",
+    "releaseYear": 2013,
+    "releaseDecade": "2010s",
+    "genre": "Fantasy",
+    "pages": 181,
+    "nominatedBy": "Richard",
+    "meetingDate": null,
+    "meetingLocation": null,
+    "avgRating": 3.5
+  },
+  {
+    "ratings": {
+      "Peri": 2,
+      "Fabio": 2,
+      "Richard": 2,
+      "Rodrigo": 2,
+      "Daniel": null
+    },
+    "title": "Planet Savers",
+    "author": "Marion Zimmer Bradley",
+    "releaseYear": 1958,
+    "releaseDecade": "1950s",
+    "genre": "Science Fiction",
+    "pages": 128,
+    "nominatedBy": "Rodrigo",
+    "meetingDate": null,
+    "meetingLocation": null,
+    "avgRating": 2
+  },
+  {
+    "ratings": {
+      "Peri": 4,
+      "Fabio": 5,
+      "Richard": 4,
+      "Rodrigo": 4,
+      "Daniel": null
+    },
+    "title": "I Robot",
+    "author": "Isaac Asimov",
+    "releaseYear": 1950,
+    "releaseDecade": "1950s",
+    "genre": "Science Fiction",
+    "pages": 253,
+    "nominatedBy": "Peri",
+    "meetingDate": null,
+    "meetingLocation": null,
+    "avgRating": 4.25
+  },
+  {
+    "ratings": {
+      "Peri": 4,
+      "Fabio": 5,
+      "Richard": 4,
+      "Rodrigo": 3,
+      "Daniel": null
+    },
+    "title": "One Flew Over the Coocko Nest",
+    "author": "Ken Kesey",
+    "releaseYear": 1962,
+    "releaseDecade": "1960s",
+    "genre": "Psychological Fiction",
+    "pages": 320,
+    "nominatedBy": "Fabio",
+    "meetingDate": "2021-10-27",
+    "meetingLocation": "Fabio's",
+    "avgRating": 4
+  },
+  {
+    "ratings": {
+      "Peri": 2,
+      "Fabio": 3,
+      "Richard": 4,
+      "Rodrigo": 4,
+      "Daniel": null
+    },
+    "title": "Constance",
+    "author": "Matthew FitzSimmons",
+    "releaseYear": 2021,
+    "releaseDecade": "2020s",
+    "genre": "Science Fiction",
+    "pages": 432,
+    "nominatedBy": "Richard",
+    "meetingDate": "2021-10-27",
+    "meetingLocation": "Fabio's",
+    "avgRating": 3.25
+  },
+  {
+    "ratings": {
+      "Peri": null,
+      "Fabio": 2,
+      "Richard": 2,
+      "Rodrigo": 3,
+      "Daniel": null
+    },
+    "title": "Blackfish City",
+    "author": "Sam J. Miller",
+    "releaseYear": 2018,
+    "releaseDecade": "2010s",
+    "genre": "Science Fiction",
+    "pages": 336,
+    "nominatedBy": "Rodrigo",
+    "meetingDate": "2021-12-22",
+    "meetingLocation": "Rodrigo's",
+    "avgRating": 2.3333333333333335
+  },
+  {
+    "ratings": {
+      "Peri": 2,
+      "Fabio": 3,
+      "Richard": 3,
+      "Rodrigo": 3,
+      "Daniel": null
+    },
+    "title": "Sourdough",
+    "author": "Robin Sloan",
+    "releaseYear": 2017,
+    "releaseDecade": "2010s",
+    "genre": "Fiction",
+    "pages": 272,
+    "nominatedBy": "Fernando",
+    "meetingDate": "2022-01-26",
+    "meetingLocation": "Fernando's",
+    "avgRating": 2.75
+  },
+  {
+    "ratings": {
+      "Peri": 3,
+      "Fabio": 4,
+      "Richard": 3,
+      "Rodrigo": 3,
+      "Daniel": null
+    },
+    "title": "Enders Game",
+    "author": "Orson Scott Card",
+    "releaseYear": 1985,
+    "releaseDecade": "1980s",
+    "genre": "Science Fiction",
+    "pages": 324,
+    "nominatedBy": "Peri",
+    "meetingDate": "2022-03-01",
+    "meetingLocation": "Peri's",
+    "avgRating": 3.25
+  },
+  {
+    "ratings": {
+      "Peri": 4,
+      "Fabio": 4,
+      "Richard": 3,
+      "Rodrigo": 4,
+      "Daniel": null
+    },
+    "title": "Misery",
+    "author": "Stephen King",
+    "releaseYear": 1987,
+    "releaseDecade": "1980s",
+    "genre": "Thriller",
+    "pages": 320,
+    "nominatedBy": "Fabio",
+    "meetingDate": "2022-05-03",
+    "meetingLocation": "Fabio's",
+    "avgRating": 3.75
+  },
+  {
+    "ratings": {
+      "Peri": null,
+      "Fabio": 3,
+      "Richard": 4,
+      "Rodrigo": 4,
+      "Daniel": null
+    },
+    "title": "Dark Matter",
+    "author": "Blake Crouch",
+    "releaseYear": 2016,
+    "releaseDecade": "2010s",
+    "genre": "Science Fiction",
+    "pages": 342,
+    "nominatedBy": "Richard",
+    "meetingDate": "2022-06-08",
+    "meetingLocation": "Richard's",
+    "avgRating": 3.6666666666666665
+  },
+  {
+    "ratings": {
+      "Peri": 2,
+      "Fabio": 1,
+      "Richard": 2,
+      "Rodrigo": 4,
+      "Daniel": null
+    },
+    "title": "The Boys in the Boat",
+    "author": "Daniel James Brown",
+    "releaseYear": 2013,
+    "releaseDecade": "2010s",
+    "genre": "Non-fiction",
+    "pages": 404,
+    "nominatedBy": "Rodrigo",
+    "meetingDate": "2022-07-26",
+    "meetingLocation": "Rodrigo's",
+    "avgRating": 2.25
+  },
+  {
+    "ratings": {
+      "Peri": 3,
+      "Fabio": 2,
+      "Richard": 3,
+      "Rodrigo": 3,
+      "Daniel": null
+    },
+    "title": "Laughter in the Dark",
+    "author": "Vladimir Nabokov",
+    "releaseYear": 1932,
+    "releaseDecade": "1930s",
+    "genre": "Fiction",
+    "pages": 292,
+    "nominatedBy": "Fernando",
+    "meetingDate": "2022-08-31",
+    "meetingLocation": "Fernando's",
+    "avgRating": 2.75
+  },
+  {
+    "ratings": {
+      "Peri": 2,
+      "Fabio": 2,
+      "Richard": 3,
+      "Rodrigo": 4,
+      "Daniel": null
+    },
+    "title": "Never",
+    "author": "Ken Follett",
+    "releaseYear": 2021,
+    "releaseDecade": "2020s",
+    "genre": "Thriller",
+    "pages": 816,
+    "nominatedBy": "Duca",
+    "meetingDate": "2022-10-19",
+    "meetingLocation": "Duca's",
+    "avgRating": 2.75
+  },
+  {
+    "ratings": {
+      "Peri": null,
+      "Fabio": 3,
+      "Richard": 3,
+      "Rodrigo": 2,
+      "Daniel": null
+    },
+    "title": "Neuromancer",
+    "author": "William Gibson",
+    "releaseYear": 1984,
+    "releaseDecade": "1980s",
+    "genre": "Science Fiction",
+    "pages": 271,
+    "nominatedBy": "Peri",
+    "meetingDate": "2022-12-06",
+    "meetingLocation": "Peri's",
+    "avgRating": 2.6666666666666665
+  },
+  {
+    "ratings": {
+      "Peri": 3,
+      "Fabio": 2,
+      "Richard": 3,
+      "Rodrigo": 3,
+      "Daniel": null
+    },
+    "title": "Stranger in a Strange Land",
+    "author": "Robert A. Heinlein",
+    "releaseYear": 1961,
+    "releaseDecade": "1960s",
+    "genre": "Science Fiction",
+    "pages": 408,
+    "nominatedBy": "Fabio",
+    "meetingDate": "2023-02-21",
+    "meetingLocation": "Fabio's",
+    "avgRating": 2.75
+  },
+  {
+    "ratings": {
+      "Peri": 3,
+      "Fabio": 3,
+      "Richard": 3,
+      "Rodrigo": 3,
+      "Daniel": null
+    },
+    "title": "The Spy and the Traitor",
+    "author": "Ben Macintyre",
+    "releaseYear": 2018,
+    "releaseDecade": "2010s",
+    "genre": "Non-fiction",
+    "pages": 368,
+    "nominatedBy": "Richard",
+    "meetingDate": "2023-04-11",
+    "meetingLocation": "Richard's",
+    "avgRating": 3
+  },
+  {
+    "ratings": {
+      "Peri": 3,
+      "Fabio": 3,
+      "Richard": 3,
+      "Rodrigo": 4,
+      "Daniel": null
+    },
+    "title": "The Age of Spiritual Machine",
+    "author": "Ray Kurzweil",
+    "releaseYear": 1999,
+    "releaseDecade": "1990s",
+    "genre": "Non-fiction",
+    "pages": 400,
+    "nominatedBy": "Rodrigo",
+    "meetingDate": "2023-05-31",
+    "meetingLocation": "Rodrigo's",
+    "avgRating": 3.25
+  },
+  {
+    "ratings": {
+      "Peri": 3,
+      "Fabio": 4,
+      "Richard": 3,
+      "Rodrigo": 3,
+      "Daniel": null
+    },
+    "title": "Slaughterhouse Five",
+    "author": "Kurt Vonnegut",
+    "releaseYear": 1969,
+    "releaseDecade": "1960s",
+    "genre": "Science Fiction",
+    "pages": 275,
+    "nominatedBy": "Fernando",
+    "meetingDate": "2023-07-13",
+    "meetingLocation": "Fernando's",
+    "avgRating": 3.25
+  },
+  {
+    "ratings": {
+      "Peri": 4,
+      "Fabio": 5,
+      "Richard": 5,
+      "Rodrigo": 4,
+      "Daniel": null
+    },
+    "title": "Contact",
+    "author": "Carl Sagan",
+    "releaseYear": 1985,
+    "releaseDecade": "1980s",
+    "genre": "Science Fiction",
+    "pages": 432,
+    "nominatedBy": "Peri",
+    "meetingDate": "2023-10-17",
+    "meetingLocation": "Peri's",
+    "avgRating": 4.5
+  },
+  {
+    "ratings": {
+      "Peri": 2,
+      "Fabio": 2,
+      "Richard": 3,
+      "Rodrigo": 3,
+      "Daniel": null
+    },
+    "title": "Lost in Time",
+    "author": "A.G. Riddle",
+    "releaseYear": 2021,
+    "releaseDecade": "2020s",
+    "genre": "Science Fiction",
+    "pages": 416,
+    "nominatedBy": "Duca",
+    "meetingDate": null,
+    "meetingLocation": "Duca's",
+    "avgRating": 2.5
+  },
+  {
+    "ratings": {
+      "Peri": 2,
+      "Fabio": 3,
+      "Richard": 3,
+      "Rodrigo": null,
+      "Daniel": null
+    },
+    "title": "The Martian Chronicles",
+    "author": "Ray Bradbury",
+    "releaseYear": 1950,
+    "releaseDecade": "1950s",
+    "genre": "Science Fiction",
+    "pages": 222,
+    "nominatedBy": "Fabio",
+    "meetingDate": null,
+    "meetingLocation": "Fabio's",
+    "avgRating": 2.6666666666666665
+  },
+  {
+    "ratings": {
+      "Peri": 5,
+      "Fabio": 4,
+      "Richard": 5,
+      "Rodrigo": 5,
+      "Daniel": null
+    },
+    "title": "Project Hail Mary",
+    "author": "Andy Weir",
+    "releaseYear": 2021,
+    "releaseDecade": "2020s",
+    "genre": "Science Fiction",
+    "pages": 496,
+    "nominatedBy": "Richard",
+    "meetingDate": "2023-12-20",
+    "meetingLocation": "Richard's",
+    "avgRating": 4.75
+  },
+  {
+    "ratings": {
+      "Peri": 2,
+      "Fabio": 2,
+      "Richard": 3,
+      "Rodrigo": 4,
+      "Daniel": null
+    },
+    "title": "The Gone World",
+    "author": "Tom Sweterlitsch",
+    "releaseYear": 2018,
+    "releaseDecade": "2010s",
+    "genre": "Science Fiction",
+    "pages": 400,
+    "nominatedBy": "Rodrigo",
+    "meetingDate": "2024-02-13",
+    "meetingLocation": "Rodrigo's",
+    "avgRating": 2.75
+  },
+  {
+    "ratings": {
+      "Peri": 3,
+      "Fabio": 3,
+      "Richard": 4,
+      "Rodrigo": 4,
+      "Daniel": null
+    },
+    "title": "Catch 22",
+    "author": "Joseph Heller",
+    "releaseYear": 1961,
+    "releaseDecade": "1960s",
+    "genre": "Satire",
+    "pages": 453,
+    "nominatedBy": "Fernando",
+    "meetingDate": "2024-04-25",
+    "meetingLocation": "Fernando's",
+    "avgRating": 3.5
+  },
+  {
+    "ratings": {
+      "Peri": 3,
+      "Fabio": 2,
+      "Richard": 2,
+      "Rodrigo": null,
+      "Daniel": null
+    },
+    "title": "The Housemaid",
+    "author": "Freida McFadden",
+    "releaseYear": 2022,
+    "releaseDecade": "2020s",
+    "genre": "Thriller",
+    "pages": 336,
+    "nominatedBy": "Duca",
+    "meetingDate": "2024-06-24",
+    "meetingLocation": "Duca's",
+    "avgRating": 2.3333333333333335
+  },
+  {
+    "ratings": {
+      "Peri": 3,
+      "Fabio": 2,
+      "Richard": 4,
+      "Rodrigo": 4,
+      "Daniel": null
+    },
+    "title": "Snow Crash",
+    "author": "Neal Stephenson",
+    "releaseYear": 1992,
+    "releaseDecade": "1990s",
+    "genre": "Science Fiction",
+    "pages": 480,
+    "nominatedBy": "Peri",
+    "meetingDate": "2024-09-19",
+    "meetingLocation": "Peri's",
+    "avgRating": 3.25
+  },
+  {
+    "ratings": {
+      "Peri": 2,
+      "Fabio": 3,
+      "Richard": 3,
+      "Rodrigo": 4,
+      "Daniel": null
+    },
+    "title": "The Once and Future King",
+    "author": "T.H. White",
+    "releaseYear": 1958,
+    "releaseDecade": "1950s",
+    "genre": "Fantasy",
+    "pages": 639,
+    "nominatedBy": "Fabio",
+    "meetingDate": "2025-01-28",
+    "meetingLocation": "Fabio's",
+    "avgRating": 3
+  },
+  {
+    "ratings": {
+      "Peri": 4,
+      "Fabio": 3,
+      "Richard": 4,
+      "Rodrigo": null,
+      "Daniel": null
+    },
+    "title": "Wool",
+    "author": "Hugh Howey",
+    "releaseYear": 2012,
+    "releaseDecade": "2010s",
+    "genre": "Science Fiction",
+    "pages": 528,
+    "nominatedBy": "Richard",
+    "meetingDate": "2025-03-25",
+    "meetingLocation": "Richard's",
+    "avgRating": 3.6666666666666665
+  },
+  {
+    "ratings": {
+      "Peri": 3,
+      "Fabio": 2,
+      "Richard": 3,
+      "Rodrigo": null,
+      "Daniel": null
+    },
+    "title": "Shift",
+    "author": "Hugh Howey",
+    "releaseYear": 2013,
+    "releaseDecade": "2010s",
+    "genre": "Science Fiction",
+    "pages": 563,
+    "nominatedBy": "Rodrigo",
+    "meetingDate": "2025-05-14",
+    "meetingLocation": "Rodrigo's",
+    "avgRating": 2.6666666666666665
+  },
+  {
+    "ratings": {
+      "Peri": 4,
+      "Fabio": 2,
+      "Richard": 3,
+      "Rodrigo": null,
+      "Daniel": null
+    },
+    "title": "Dust",
+    "author": "Hugh Howey",
+    "releaseYear": 2013,
+    "releaseDecade": "2010s",
+    "genre": "Science Fiction",
+    "pages": 465,
+    "nominatedBy": "Duca",
+    "meetingDate": "2025-06-04",
+    "meetingLocation": "Peri's",
+    "avgRating": 3
+  },
+  {
+    "ratings": {
+      "Peri": 2,
+      "Fabio": 4,
+      "Richard": 3,
+      "Rodrigo": 3,
+      "Daniel": null
+    },
+    "title": "Rendevouz with Rama",
+    "author": "Arthur C. Clarke",
+    "releaseYear": "1973",
+    "releaseDecade": "1970s",
+    "genre": "Science Fiction",
+    "pages": 282,
+    "nominatedBy": "Daniel",
+    "meetingDate": "2025-07-02",
+    "meetingLocation": "Peri's",
+    "avgRating": 3
+  },
+  {
+    "ratings": {
+      "Peri": 2,
+      "Fabio": 2,
+      "Richard": 4,
+      "Rodrigo": null,
+      "Daniel": null
+    },
+    "title": "The Left Hand of Darkness ",
+    "author": "Ursula K. Le Guin",
+    "releaseYear": "1969",
+    "releaseDecade": "1960s",
+    "genre": "Science Fiction",
+    "pages": 367,
+    "nominatedBy": "Peri",
+    "meetingDate": "2025-08-19",
+    "meetingLocation": "Rodrigo's",
+    "avgRating": 2.6666666666666665
+  },
+  {
+    "ratings": {
+      "Peri": 4,
+      "Fabio": 4,
+      "Richard": 4,
+      "Rodrigo": 4,
+      "Daniel": null
+    },
+    "title": "The Girl with the Dragon Tattoo",
+    "author": "Stieg Larsson",
+    "releaseYear": "2005",
+    "releaseDecade": "2000s",
+    "genre": "Thriller",
+    "pages": 590,
+    "nominatedBy": "Fabio",
+    "meetingDate": "2025-10-06",
+    "meetingLocation": "Fabio's",
+    "avgRating": 4
+  },
+  {
+    "ratings": {
+      "Peri": 4,
+      "Fabio": 4,
+      "Richard": 3,
+      "Rodrigo": null,
+      "Daniel": null
+    },
+    "title": "The Handmaid's Tale",
+    "author": "Margaret Atwood",
+    "releaseYear": "1985",
+    "releaseDecade": "1980s",
+    "genre": "Dystopian",
+    "pages": 311,
+    "nominatedBy": "Richard",
+    "meetingDate": "2025-11-12",
+    "meetingLocation": "Richard's",
+    "avgRating": 3.6666666666666665
+  },
+  {
+    "ratings": {
+      "Peri": 1,
+      "Fabio": 2,
+      "Richard": 2,
+      "Rodrigo": null,
+      "Daniel": null
+    },
+    "title": "Home Is Where The Bodies Are",
+    "author": "Jeneva Rose",
+    "releaseYear": "2024",
+    "releaseDecade": "2020s",
+    "genre": "Thriller",
+    "pages": 246,
+    "nominatedBy": "Rodrigo",
+    "meetingDate": "2025-12-09",
+    "meetingLocation": "Rodrigo's",
+    "avgRating": 1.6666666666666667
+  },
+  {
+    "ratings": {
+      "Peri": 3,
+      "Fabio": 4,
+      "Richard": 5,
+      "Rodrigo": null,
+      "Daniel": null
+    },
+    "title": "Dune",
+    "author": "Frank Herbert",
+    "releaseYear": "1965",
+    "releaseDecade": "1960s",
+    "genre": "Science Fiction",
+    "pages": 617,
+    "nominatedBy": "Daniel",
+    "meetingDate": "2026-02-12",
+    "meetingLocation": "Von's 1000 spirits",
+    "avgRating": 4
+  },
+  {
+    "ratings": {
+      "Peri": 4,
+      "Fabio": 2,
+      "Richard": 4,
+      "Rodrigo": null,
+      "Daniel": null
+    },
+    "title": "11/28/1963",
+    "author": "Stephen King",
+    "releaseYear": "2011",
+    "releaseDecade": "2010s",
+    "genre": "Science Fiction",
+    "pages": 849,
+    "nominatedBy": "Peri",
+    "meetingDate": "2026-04-14",
+    "meetingLocation": "Peri's",
+    "avgRating": 3.3333333333333335
+  },
+  {
+    "ratings": {
+      "Peri": 3,
+      "Fabio": 3,
+      "Richard": 3,
+      "Rodrigo": null,
+      "Daniel": null
+    },
+    "title": "Klara and the Sun",
+    "author": "Kazuo Ishiguro",
+    "releaseYear": "2022",
+    "releaseDecade": "2020s",
+    "genre": "Science Fiction",
+    "pages": 320,
+    "nominatedBy": "Fabio",
+    "meetingDate": "2026-05-27",
+    "meetingLocation": "Fabio's",
+    "avgRating": 3
+  },
+  {
+    "ratings": {
+      "Peri": null,
+      "Fabio": null,
+      "Richard": null,
+      "Rodrigo": null,
+      "Daniel": null
+    },
+    "title": "Red Rising",
+    "author": "Pierce Brown",
+    "releaseYear": "2014",
+    "releaseDecade": "2010s",
+    "genre": "Science Fiction",
+    "pages": 416,
+    "nominatedBy": "Richard",
+    "meetingDate": "2026-07-22",
+    "meetingLocation": "Richard's",
+    "avgRating": null
+  },
+  {
+    "ratings": {
+      "Peri": null,
+      "Fabio": null,
+      "Richard": null,
+      "Rodrigo": null,
+      "Daniel": null
+    },
+    "title": "Children of Time",
+    "author": "Adrian Tchaikovsky",
+    "releaseYear": "2018",
+    "releaseDecade": "2010s",
+    "genre": "Science Fiction",
+    "pages": 416,
+    "nominatedBy": "Daniel",
+    "meetingDate": null,
+    "meetingLocation": null,
+    "avgRating": null
+  }
+]
