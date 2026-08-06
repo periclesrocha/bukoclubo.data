@@ -290,14 +290,14 @@ async function main() {
   const avgRatingOverall = ratedBooks.reduce((s, b) => s + Number(b.avgRating), 0) / (ratedBooks.length || 1);
   const totalPages = books.reduce((s, b) => s + (Number(b.pages) || 0), 0);
   const genreCount = new Set(books.map(b => b.genre).filter(Boolean)).size;
-  const meetingCount = new Set(books.filter(b => b.meetingDate).map(b => b.meetingDate)).size;
+  const authorCount = new Set(books.map(b => b.author).filter(Boolean)).size;
 
   const kpis = [
     { label: 'Books', value: books.length },
     { label: 'Average rating', value: avgRatingOverall.toFixed(2) + ' / 5' },
     { label: 'Total pages read', value: totalPages.toLocaleString() },
     { label: 'Genres', value: genreCount },
-    { label: 'Meetings held', value: meetingCount },
+    { label: 'Authors', value: authorCount },
   ];
   document.getElementById('kpis').innerHTML = kpis.map(k =>
     `<div class="kpi"><div class="value">${k.value}</div><div class="label">${k.label}</div></div>`
