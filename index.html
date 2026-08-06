@@ -254,6 +254,21 @@
   </div>
 </section>
 
+<section class="table-section">
+  <h2>Additional useless charts</h2>
+</section>
+<div class="grid">
+  <div class="card"><h2>Books read over time <span class="subtitle">(cumulative)</span></h2><div class="chart" id="chart-cumulative"></div></div>
+  <div class="card"><h2>Average rating given, by member</h2><div class="chart" id="chart-member-avg"></div></div>
+  <div class="card"><h2>Most divisive books <span class="subtitle">(rating spread)</span></h2><div class="chart" id="chart-divisive"></div></div>
+
+  <div class="card"><h2>Pages vs. rating</h2><div class="chart" id="chart-pages-vs-rating"></div></div>
+  <div class="card"><h2>Nominator's genre picks</h2><div class="chart" id="chart-nominator-genre"></div></div>
+  <div class="card"><h2>Top rated books</h2><div class="chart" id="chart-top-rated"></div></div>
+
+  <div class="card"><h2>Awaiting a rating</h2><div class="chart" id="chart-unrated"></div></div>
+</div>
+
 <footer>
   Data sourced from the club's spreadsheet &middot; updated via GitHub Actions on every push &middot;
   <a href="https://github.com/" target="_blank" rel="noopener">source on GitHub</a>
@@ -448,6 +463,118 @@ async function main() {
       y: { aggregate: 'count', title: 'Books' },
       tooltip: [{ aggregate: 'count', title: 'Books' }]
     }
+  });
+
+  // ==================== "Additional useless charts" section ====================
+
+  // ---- Books read over time (cumulative, by meeting date) ----
+  const withMeetingDate = books.filter(b => b.meetingDate).slice().sort((a, b) => a.meetingDate.localeCompare(b.meetingDate));
+  let running = 0;
+  const cumulativeData = withMeetingDate.map(b => {
+    running += 1;
+    return { date: b.meetingDate, value: running, title: b.title };
+  });
+  embed('chart-cumulative', {
+    data: { values: cumulativeData },
+    mark: { type: 'line', point: true, color: '#7c9bff' },
+    encoding: {
+      x: { field: 'date', type: 'temporal', title: 'Meeting date' },
+      y: { field: 'value', type: 'quantitative', title: 'Books read (cumulative)' },
+      tooltip: [{ field: 'title', title: 'Book' }, { field: 'date', title: 'Meeting date' }, { field: 'value', title: 'Total so far' }]
+    }
+  });
+
+  // ---- Average rating given, by member (some members may be harsher critics than others) ----
+  const members = Object.keys(books[0]?.ratings || {});
+  const memberAvgData = members.map(m => {
+    const given = books.map(b => b.ratings?.[m]).filter(v => v !== null && v !== undefined && v !== '');
+    const avg = given.reduce((s, v) => s + Number(v), 0) / (given.length || 1);
+    return { key: m, value: avg, count: given.length };
+  }).filter(d => d.count > 0);
+  embed('chart-member-avg', {
+    data: { values: memberAvgData },
+    mark: { type: 'bar', cornerRadiusEnd: 4, color: '#e277c9' },
+    encoding: {
+      x: { field: 'key', type: 'nominal', title: null, sort: '-y' },
+      y: { field: 'value', type: 'quantitative', title: 'Average rating given' },
+      tooltip: [{ field: 'key', title: 'Member' }, { field: 'value', title: 'Avg rating given', format: '.2f' }, { field: 'count', title: 'Ratings given' }]
+    }
+  });
+
+  // ---- Most divisive books (biggest spread between highest and lowest rating) ----
+  const divisiveData = books.map(b => {
+    const vals = Object.values(b.ratings || {}).filter(v => v !== null && v !== undefined && v !== '').map(Number);
+    if (vals.length < 2) return null;
+    return { key: b.title, value: Math.max(...vals) - Math.min(...vals), min: Math.min(...vals), max: Math.max(...vals) };
+  }).filter(Boolean).sort((a, b) => b.value - a.value).slice(0, 10);
+  embed('chart-divisive', {
+    data: { values: divisiveData },
+    mark: { type: 'bar', cornerRadiusEnd: 4, color: '#f2a65a' },
+    encoding: {
+      x: { field: 'value', type: 'quantitative', title: 'Rating spread (max - min)', axis: { values: [0, 1, 2, 3, 4] } },
+      y: { field: 'key', type: 'nominal', title: null, sort: '-x' },
+      tooltip: [{ field: 'key', title: 'Book' }, { field: 'min', title: 'Lowest rating' }, { field: 'max', title: 'Highest rating' }]
+    },
+    height: Math.max(180, divisiveData.length * 24)
+  });
+
+  // ---- Pages vs. rating (do longer books get rated better or worse?) ----
+  embed('chart-pages-vs-rating', {
+    data: { values: ratedBooks.filter(b => b.pages) },
+    mark: { type: 'point', filled: true, size: 90, color: '#58d1c9' },
+    encoding: {
+      x: { field: 'pages', type: 'quantitative', title: 'Pages' },
+      y: { field: 'avgRating', type: 'quantitative', title: 'Average rating' },
+      tooltip: [{ field: 'title', title: 'Book' }, { field: 'pages', title: 'Pages' }, { field: 'avgRating', title: 'Avg rating' }]
+    }
+  });
+
+  // ---- Nominator's genre picks (heatmap of who nominates what) ----
+  const nominatorGenreMap = new Map();
+  for (const b of books) {
+    if (!b.nominatedBy || !b.genre) continue;
+    const key = b.nominatedBy + '|' + b.genre;
+    nominatorGenreMap.set(key, (nominatorGenreMap.get(key) || 0) + 1);
+  }
+  const nominatorGenreData = [...nominatorGenreMap.entries()].map(([key, value]) => {
+    const [nominatedBy, genre] = key.split('|');
+    return { nominatedBy, genre, value };
+  });
+  embed('chart-nominator-genre', {
+    data: { values: nominatorGenreData },
+    mark: 'rect',
+    encoding: {
+      x: { field: 'genre', type: 'nominal', title: null },
+      y: { field: 'nominatedBy', type: 'nominal', title: null },
+      color: { field: 'value', type: 'quantitative', title: 'Books', scale: { scheme: 'blues' } },
+      tooltip: [{ field: 'nominatedBy', title: 'Nominated by' }, { field: 'genre', title: 'Genre' }, { field: 'value', title: 'Books' }]
+    }
+  });
+
+  // ---- Top rated books ----
+  const topRatedData = ratedBooks.slice().sort((a, b) => Number(b.avgRating) - Number(a.avgRating)).slice(0, 5)
+    .map(b => ({ key: b.title, value: Number(b.avgRating) }));
+  embed('chart-top-rated', {
+    data: { values: topRatedData },
+    mark: { type: 'bar', cornerRadiusEnd: 4, color: '#58d1c9' },
+    encoding: {
+      x: { field: 'value', type: 'quantitative', title: 'Average rating', scale: { domain: [0, 5] } },
+      y: { field: 'key', type: 'nominal', title: null, sort: '-x' },
+      tooltip: [{ field: 'key', title: 'Book' }, { field: 'value', title: 'Avg rating', format: '.2f' }]
+    }
+  });
+
+  // ---- Awaiting a rating (books with no ratings yet — the backlog) ----
+  const unratedCount = books.length - ratedBooks.length;
+  embed('chart-unrated', {
+    data: { values: [{ key: 'Rated', value: ratedBooks.length }, { key: 'Awaiting a rating', value: unratedCount }] },
+    mark: { type: 'arc', innerRadius: 60 },
+    encoding: {
+      theta: { field: 'value', type: 'quantitative', sort: null },
+      color: { field: 'key', type: 'nominal', title: null, scale: { range: ['#7c9bff', '#3a4665'] }, sort: null },
+      tooltip: [{ field: 'key', title: '' }, { field: 'value', title: 'Books' }]
+    },
+    view: { stroke: null }
   });
 
   // ---- Book list table (preserves original spreadsheet row order) ----
