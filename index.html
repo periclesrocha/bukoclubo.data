@@ -265,8 +265,6 @@
   <div class="card"><h2>Pages vs. rating</h2><div class="chart" id="chart-pages-vs-rating"></div></div>
   <div class="card"><h2>Nominator's genre picks</h2><div class="chart" id="chart-nominator-genre"></div></div>
   <div class="card"><h2>Top rated books</h2><div class="chart" id="chart-top-rated"></div></div>
-
-  <div class="card"><h2>Awaiting a rating</h2><div class="chart" id="chart-unrated"></div></div>
 </div>
 
 <footer>
@@ -562,19 +560,6 @@ async function main() {
       y: { field: 'key', type: 'nominal', title: null, sort: '-x' },
       tooltip: [{ field: 'key', title: 'Book' }, { field: 'value', title: 'Avg rating', format: '.2f' }]
     }
-  });
-
-  // ---- Awaiting a rating (books with no ratings yet — the backlog) ----
-  const unratedCount = books.length - ratedBooks.length;
-  embed('chart-unrated', {
-    data: { values: [{ key: 'Rated', value: ratedBooks.length }, { key: 'Awaiting a rating', value: unratedCount }] },
-    mark: { type: 'arc', innerRadius: 60 },
-    encoding: {
-      theta: { field: 'value', type: 'quantitative', sort: null },
-      color: { field: 'key', type: 'nominal', title: null, scale: { range: ['#7c9bff', '#3a4665'] }, sort: null },
-      tooltip: [{ field: 'key', title: '' }, { field: 'value', title: 'Books' }]
-    },
-    view: { stroke: null }
   });
 
   // ---- Book list table (preserves original spreadsheet row order) ----
