@@ -107,6 +107,65 @@
     width: 100%;
     min-height: 260px;
   }
+  .table-section {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 0 24px 32px;
+  }
+  .table-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .table-header h2 {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+  .download-link {
+    color: var(--accent2);
+    text-decoration: none;
+    font-size: 0.9rem;
+    border: 1px solid var(--card-border);
+    background: var(--card-bg);
+    padding: 8px 14px;
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+  .download-link:hover { border-color: var(--accent2); }
+  .table-wrap {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    overflow: auto;
+    max-height: 600px;
+  }
+  table#books-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  #books-table thead th {
+    position: sticky;
+    top: 0;
+    background: #1d263a;
+    color: var(--muted);
+    text-align: left;
+    padding: 10px 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--card-border);
+  }
+  #books-table tbody td {
+    padding: 9px 16px;
+    border-bottom: 1px solid var(--card-border);
+  }
+  #books-table tbody tr:last-child td { border-bottom: none; }
+  #books-table tbody tr:hover { background: #1c2438; }
   footer {
     text-align: center;
     color: var(--muted);
@@ -128,14 +187,31 @@
 
 <div class="grid">
   <div class="card"><h2>Books by genre</h2><div class="chart" id="chart-genre"></div></div>
-  <div class="card"><h2>Books by author</h2><div class="chart" id="chart-author"></div></div>
   <div class="card"><h2>Pages by genre</h2><div class="chart" id="chart-pages-genre"></div></div>
-  <div class="card"><h2>Pages by Nominated by</h2><div class="chart" id="chart-pages-nominator"></div></div>
-  <div class="card"><h2>Average rating by Nominated by</h2><div class="chart" id="chart-rating-nominator"></div></div>
   <div class="card"><h2>Books by release decade</h2><div class="chart" id="chart-decade"></div></div>
-  <div class="card"><h2>Meetings by location</h2><div class="chart" id="chart-location"></div></div>
+
+  <div class="card"><h2>Pages by Mothafucka</h2><div class="chart" id="chart-pages-nominator"></div></div>
+  <div class="card"><h2>Avg. Rating by Mothafucka</h2><div class="chart" id="chart-rating-nominator"></div></div>
   <div class="card"><h2>Average rating distribution</h2><div class="chart" id="chart-rating-dist"></div></div>
+
+  <div class="card"><h2>Meetings by location</h2><div class="chart" id="chart-location"></div></div>
+  <div class="card"><h2>Books by author</h2><div class="chart" id="chart-author"></div></div>
 </div>
+
+<section class="table-section">
+  <div class="table-header">
+    <h2>Book list</h2>
+    <a class="download-link" href="data/books.xlsx" download>&#11015;&#65039; Download the original spreadsheet</a>
+  </div>
+  <div class="table-wrap">
+    <table id="books-table">
+      <thead>
+        <tr><th>Title</th><th>Author</th><th>Genre</th><th>Nominated by</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
 
 <footer>
   Data sourced from the club's spreadsheet &middot; updated via GitHub Actions on every push &middot;
@@ -325,6 +401,24 @@ async function main() {
       tooltip: [{ aggregate: 'count', title: 'Books' }]
     }
   });
+
+  // ---- Book list table (preserves original spreadsheet row order) ----
+  const tbody = document.querySelector('#books-table tbody');
+  tbody.innerHTML = books.map(b => `
+    <tr>
+      <td>${escapeHtml(b.title ?? '')}</td>
+      <td>${escapeHtml(b.author ?? '')}</td>
+      <td>${escapeHtml(b.genre ?? '')}</td>
+      <td>${escapeHtml(b.nominatedBy ?? '')}</td>
+    </tr>
+  `).join('');
+}
+
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
 }
 
 main();
