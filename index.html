@@ -393,7 +393,7 @@ async function main() {
     mark: { type: 'bar', cornerRadiusEnd: 4, color: '#7c9bff' },
     encoding: {
       x: { field: 'key', type: 'nominal', title: null, sort: '-y' },
-      y: { field: 'value', type: 'quantitative', title: 'Average rating', scale: { domain: [1, 5] } },
+      y: { field: 'value', type: 'quantitative', title: 'Average rating' },
       tooltip: [{ field: 'key', title: 'Nominated by' }, { field: 'value', title: 'Avg rating', format: '.2f' }]
     }
   });
