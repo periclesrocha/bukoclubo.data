@@ -18,6 +18,7 @@
     --accent2: #58d1c9;
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
     margin: 0;
     font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -28,6 +29,20 @@
   header {
     padding: 32px 24px 12px;
     text-align: center;
+  }
+  .title-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+  .logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--card-border);
+    flex-shrink: 0;
   }
   header h1 {
     margin: 0 0 6px;
@@ -40,10 +55,8 @@
     font-size: 0.95rem;
   }
   #meta {
-    text-align: center;
     color: var(--muted);
-    font-size: 0.8rem;
-    margin-bottom: 8px;
+    font-size: 0.9rem;
   }
   #error {
     display: none;
@@ -83,6 +96,18 @@
     text-transform: uppercase;
     letter-spacing: 0.05em;
   }
+  .book-list-link-row {
+    max-width: 1500px;
+    margin: 0 auto;
+    text-align: left;
+    padding: 0 24px 24px;
+  }
+  .book-list-link {
+    color: var(--accent2);
+    text-decoration: underline;
+    font-size: 0.9rem;
+  }
+  .book-list-link:hover { color: var(--accent); }
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
@@ -102,6 +127,11 @@
     margin: 0 0 10px;
     color: var(--text);
     font-weight: 600;
+  }
+  .card h2 .subtitle {
+    color: var(--muted);
+    font-weight: 400;
+    font-size: 0.8rem;
   }
   .card .chart {
     width: 100%;
@@ -177,13 +207,19 @@
 </head>
 <body>
 <header>
-  <h1>&#128214; BukoClubo &mdash; Reading Dashboard</h1>
+  <div class="title-row">
+    <img src="bukoclubo.jpg" alt="BukoClubo logo" class="logo" />
+    <h1>BukoClubo Reading Dashboard</h1>
+  </div>
   <p>Quick charts from our book club's reading history</p>
 </header>
-<div id="meta"></div>
 <div id="error"></div>
 
 <div class="kpis" id="kpis"></div>
+
+<div class="book-list-link-row">
+  <span id="meta"></span> -  <a class="book-list-link" href="#book-list">Go to book list</a>
+</div>
 
 <div class="grid">
   <div class="card"><h2>Books by genre</h2><div class="chart" id="chart-genre"></div></div>
@@ -195,10 +231,10 @@
   <div class="card"><h2>Average rating distribution</h2><div class="chart" id="chart-rating-dist"></div></div>
 
   <div class="card"><h2>Meetings by location</h2><div class="chart" id="chart-location"></div></div>
-  <div class="card"><h2>Books by author</h2><div class="chart" id="chart-author"></div></div>
+  <div class="card"><h2>Books by author <span class="subtitle">(2+ books)</span></h2><div class="chart" id="chart-author"></div></div>
 </div>
 
-<section class="table-section">
+<section class="table-section" id="book-list">
   <div class="table-header">
     <h2>Book list</h2>
     <a class="download-link" href="data/books.xlsx" download>&#11015;&#65039; Download the original spreadsheet</a>
@@ -233,7 +269,7 @@ const BASE_CONFIG = {
 function embed(id, spec) {
   return vegaEmbed('#' + id, Object.assign({ width: 'container', height: 260 }, spec, BASE_CONFIG), {
     actions: false, renderer: 'svg'
-  });
+  }).catch(err => console.error('Vega-Lite error in #' + id + ': ' + err.message));
 }
 
 function count(arr, keyFn) {
@@ -314,16 +350,18 @@ async function main() {
     }
   });
 
-  // ---- Books by author ----
+  // ---- Books by author (only authors with 2+ books — a full A-Z list of ----
+  // ---- 43 mostly-one-book authors wasn't a useful chart) ----
+  const authorCounts = count(books, b => b.author).filter(d => d.value > 1).sort((a, b) => b.value - a.value);
   embed('chart-author', {
-    data: { values: count(books, b => b.author) },
+    data: { values: authorCounts },
     mark: { type: 'bar', cornerRadiusEnd: 4, color: '#58d1c9' },
     encoding: {
       x: { field: 'value', type: 'quantitative', title: 'Books' },
       y: { field: 'key', type: 'nominal', title: null, sort: '-x' },
       tooltip: [{ field: 'key', title: 'Author' }, { field: 'value', title: 'Books' }]
     },
-    height: Math.max(260, new Set(books.map(b => b.author)).size * 16)
+    height: Math.max(180, authorCounts.length * 24)
   });
 
   // ---- Pages by genre ----
@@ -354,19 +392,23 @@ async function main() {
     mark: { type: 'bar', cornerRadiusEnd: 4, color: '#7c9bff' },
     encoding: {
       x: { field: 'key', type: 'nominal', title: null, sort: '-y' },
-      y: { field: 'value', type: 'quantitative', title: 'Average rating', scale: { domain: [0, 5] } },
+      y: { field: 'value', type: 'quantitative', title: 'Average rating', scale: { domain: [1, 5] } },
       tooltip: [{ field: 'key', title: 'Nominated by' }, { field: 'value', title: 'Avg rating', format: '.2f' }]
     }
   });
 
   // ---- Books by release decade ----
+  const decadeCounts = count(books, b => b.releaseDecade)
+    .sort((a, b) => parseInt(a.key) - parseInt(b.key))
+    .map(d => ({ decade: d.key, shortDecade: "'" + d.key.slice(2), value: d.value }));
+  const decadeMax = Math.max(...decadeCounts.map(d => d.value));
   embed('chart-decade', {
-    data: { values: count(books, b => b.releaseDecade).sort((a, b) => parseInt(a.key) - parseInt(b.key)) },
-    mark: { type: 'bar', cornerRadiusEnd: 4, color: '#58d1c9' },
+    data: { values: decadeCounts },
+    mark: { type: 'bar', color: '#58d1c9' },
     encoding: {
-      x: { field: 'key', type: 'nominal', title: null, sort: null },
-      y: { field: 'value', type: 'quantitative', title: 'Books' },
-      tooltip: [{ field: 'key', title: 'Decade' }, { field: 'value', title: 'Books' }]
+      x: { field: 'shortDecade', type: 'nominal', title: null, sort: null, axis: { labelFontSize: 11 } },
+      y: { field: 'value', type: 'quantitative', title: 'Books', scale: { domain: [1, decadeMax] } },
+      tooltip: [{ field: 'decade', title: 'Decade' }, { field: 'value', title: 'Books' }]
     }
   });
 
@@ -381,24 +423,39 @@ async function main() {
     uniqueMeetings.push(b);
   }
   embed('chart-location', {
-    data: { values: count(uniqueMeetings, b => b.meetingLocation) },
+    data: { values: count(uniqueMeetings, b => b.meetingLocation).sort((a, b) => b.value - a.value) },
     mark: { type: 'arc', innerRadius: 60 },
     encoding: {
-      theta: { field: 'value', type: 'quantitative' },
-      color: { field: 'key', type: 'nominal', title: 'Location', scale: { scheme: 'set2' } },
+      theta: { field: 'value', type: 'quantitative', sort: null },
+      color: { field: 'key', type: 'nominal', title: 'Location', scale: { scheme: 'set2' }, sort: null },
       tooltip: [{ field: 'key', title: 'Location' }, { field: 'value', title: 'Meetings' }]
     },
     view: { stroke: null }
   });
 
   // ---- Average rating distribution ----
+  const ratingBinWidth = 0.25;
+  const ratingBinsMap = new Map();
+  ratedBooks.forEach(b => {
+    const r = parseFloat(b.avgRating);
+    if (isNaN(r)) return;
+    const binStart = Math.floor(r / ratingBinWidth) * ratingBinWidth;
+    const key = binStart.toFixed(2);
+    ratingBinsMap.set(key, (ratingBinsMap.get(key) || 0) + 1);
+  });
+  const ratingBins = Array.from(ratingBinsMap, ([key, value]) => ({
+    binStart: parseFloat(key),
+    binLabel: parseFloat(key).toFixed(2) + '\u2013' + (parseFloat(key) + ratingBinWidth).toFixed(2),
+    value
+  })).sort((a, b) => a.binStart - b.binStart);
+  const ratingDistMax = Math.max(...ratingBins.map(d => d.value));
   embed('chart-rating-dist', {
-    data: { values: ratedBooks },
-    mark: { type: 'bar', cornerRadiusEnd: 4, color: '#f2a65a' },
+    data: { values: ratingBins },
+    mark: { type: 'bar', color: '#f2a65a' },
     encoding: {
-      x: { field: 'avgRating', type: 'quantitative', bin: { maxbins: 10 }, title: 'Average rating' },
-      y: { aggregate: 'count', title: 'Books' },
-      tooltip: [{ aggregate: 'count', title: 'Books' }]
+      x: { field: 'binLabel', type: 'nominal', sort: null, title: 'Average rating' },
+      y: { field: 'value', type: 'quantitative', title: 'Books', scale: { domain: [1, ratingDistMax] } },
+      tooltip: [{ field: 'binLabel', title: 'Rating range' }, { field: 'value', title: 'Books' }]
     }
   });
 
