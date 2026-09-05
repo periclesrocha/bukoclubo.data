@@ -951,11 +951,11 @@
   },
   {
     "ratings": {
-      "Peri": null,
-      "Fabio": null,
-      "Richard": null,
-      "Rodrigo": null,
-      "Daniel": null
+      "Peri": 2,
+      "Fabio": 1,
+      "Richard": 3,
+      "Rodrigo": 4,
+      "Daniel": 2
     },
     "title": "Red Rising",
     "author": "Pierce Brown",
@@ -966,7 +966,7 @@
     "nominatedBy": "Richard",
     "meetingDate": "2026-07-22",
     "meetingLocation": "Richard's",
-    "avgRating": null
+    "avgRating": 2.4
   },
   {
     "ratings": {
