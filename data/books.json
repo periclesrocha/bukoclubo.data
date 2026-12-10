@@ -970,7 +970,7 @@
   },
   {
     "ratings": {
-      "Peri": null,
+      "Peri": 3,
       "Fabio": null,
       "Richard": null,
       "Rodrigo": null,
@@ -983,8 +983,27 @@
     "genre": "Science Fiction",
     "pages": 416,
     "nominatedBy": "Daniel",
-    "meetingDate": null,
-    "meetingLocation": null,
+    "meetingDate": "2026-12-10",
+    "meetingLocation": "Rodrigo's",
+    "avgRating": 3
+  },
+  {
+    "ratings": {
+      "Peri": null,
+      "Fabio": null,
+      "Richard": null,
+      "Rodrigo": null,
+      "Daniel": null
+    },
+    "title": "The Satanic Verses: A Novel",
+    "author": "Salman Rushdie",
+    "releaseYear": "2008",
+    "releaseDecade": "2000s",
+    "genre": "Magic Realism",
+    "pages": 576,
+    "nominatedBy": "Rodrigo",
+    "meetingDate": "2026-12-10",
+    "meetingLocation": "Rodrigo's",
     "avgRating": null
   }
 ]
